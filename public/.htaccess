@@ -1,0 +1,50 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve server-side pre-rendered SEO, Open Graph, Twitter Card & Schema.org JSON-LD for news articles when available
+  RewriteCond %{DOCUMENT_ROOT}/api/news-seo.php -f
+  RewriteRule ^news/([^/]+)/?$ /api/news-seo.php?slug=$1 [L,QSA]
+
+  # Serve server-side first-byte SEO & universal 1200x630 social share tags for root & all SPA routes (Facebook, X, LinkedIn, WhatsApp, Google)
+  RewriteCond %{DOCUMENT_ROOT}/api/page-seo.php -f
+  RewriteRule ^$ /api/page-seo.php [L,QSA]
+
+  # Serve existing files and directories directly (including /api/*.php, /assets/*, /icons/*, /images/*, /uploads/cms/*)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteCond %{DOCUMENT_ROOT}/api/page-seo.php -f
+  RewriteRule . /api/page-seo.php [L,QSA]
+
+  # Fallback to static index.html if PHP pre-renderer is unavailable
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteRule . /index.html [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/javascript .js
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|site\.webmanifest|manifest(-portal)?\.webmanifest|index\.html)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/manifest+json "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+</IfModule>

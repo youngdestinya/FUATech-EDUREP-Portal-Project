@@ -1,0 +1,33 @@
+{
+  "id": "/fuatech-portal-pwa",
+  "name": "FUATech eportal — Integrated Portal & EduERP",
+  "short_name": "FUATech eportal",
+  "description": "Enterprise EduERP, Student & Staff Portal, Hybrid LMS, Microsoft 365, Admissions, E-Transcripts & Verification Registry for FUATech, Obio Akpa.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#004d2b",
+  "theme_color": "#004d2b",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
