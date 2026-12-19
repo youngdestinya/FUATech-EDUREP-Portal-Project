@@ -3,6 +3,7 @@ import { SiteLink as Link } from '../components/SiteLink';
 import { Search, ArrowRight, GraduationCap, RotateCcw } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
 import { ACADEMIC_FACULTIES, ALL_PROGRAMMES } from '../data/institutionalData';
+import { getProgrammeVisual } from '../data/programmeVisuals';
 
 export const ProgrammesPage: React.FC = () => {
   const [query, setQuery] = useState('');
@@ -96,33 +97,87 @@ export const ProgrammesPage: React.FC = () => {
 
         {/* Programme Cards */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((prog) => (
-            <Link
-              key={prog.slug}
-              to={`/programme/${prog.slug}`}
-              className="group p-5 rounded-2xl bg-white border border-[#d9dfd9] hover:border-[#006B3C] transition-colors flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="px-2 py-0.5 rounded bg-[#e8f5ee] text-[#006B3C] font-bold">
-                    {prog.facultyCode} • {prog.degree}
-                  </span>
-                  <span className="font-semibold text-[#C8962A]">Cut-Off: {prog.utmeCutOff}</span>
+          {filtered.map((prog) => {
+            const visual = getProgrammeVisual(prog.slug, GraduationCap);
+            const ProgIcon = visual.icon;
+
+            return (
+              <Link
+                key={prog.slug}
+                to={`/programme/${prog.slug}`}
+                className="group relative p-5 rounded-2xl border backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg flex flex-col justify-between gap-4 overflow-hidden min-w-0"
+                style={{
+                  background: `linear-gradient(145deg, rgba(${visual.rgb}, 0.14) 0%, rgba(255, 255, 255, 0.74) 56%, rgba(${visual.rgb}, 0.09) 100%)`,
+                  borderColor: `rgba(${visual.rgb}, 0.26)`,
+                  boxShadow: `inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 6px 18px -12px rgba(${visual.rgb}, 0.35)`,
+                }}
+              >
+                {/* Delicate top translucent color accent bar */}
+                <span
+                  className="absolute inset-x-0 top-0 h-[3px] opacity-85 group-hover:opacity-100 transition-opacity"
+                  style={{
+                    background: `linear-gradient(90deg, ${visual.accent}, rgba(${visual.rgb}, 0.4))`,
+                  }}
+                />
+
+                {/* Subtle ambient translucent color glow */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full blur-2xl opacity-45 group-hover:opacity-70 transition-opacity duration-300"
+                  style={{ backgroundColor: `rgba(${visual.rgb}, 0.22)` }}
+                />
+
+                <div className="relative space-y-3 pt-0.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span
+                      className="px-2.5 py-0.5 rounded-md font-bold shrink-0 backdrop-blur-xs"
+                      style={{
+                        backgroundColor: `rgba(${visual.rgb}, 0.14)`,
+                        color: visual.deep,
+                        border: `1px solid rgba(${visual.rgb}, 0.2)`,
+                      }}
+                    >
+                      {prog.facultyCode} • {prog.degree}
+                    </span>
+                    <span className="font-semibold text-[#9a6e14] shrink-0">Cut-Off: {prog.utmeCutOff}</span>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+                      style={{
+                        backgroundColor: `rgba(${visual.rgb}, 0.15)`,
+                        color: visual.accent,
+                        border: `1px solid rgba(${visual.rgb}, 0.24)`,
+                        boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.65)',
+                      }}
+                    >
+                      <ProgIcon className="w-5 h-5" strokeWidth={2} />
+                    </div>
+                    <h3 className="font-editorial text-xl font-semibold text-[#14231b] leading-snug pt-0.5">
+                      {prog.name}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs text-[#4a5a51] line-clamp-2 leading-relaxed">{prog.overview}</p>
                 </div>
-                <h3 className="font-editorial text-xl font-semibold text-[#004d2b] group-hover:text-[#006B3C] leading-snug">
-                  {prog.name}
-                </h3>
-                <p className="text-xs text-[#525e57] line-clamp-2 leading-relaxed">{prog.overview}</p>
-              </div>
-              <div className="pt-3 border-t border-[#eceee9] flex items-center justify-between text-xs">
-                <span className="text-[#525e57]">{prog.duration.split('/')[0].trim()}</span>
-                <span className="font-bold text-[#006B3C] inline-flex items-center gap-1">
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
+
+                <div
+                  className="relative pt-3 border-t flex items-center justify-between text-xs"
+                  style={{ borderColor: `rgba(${visual.rgb}, 0.16)` }}
+                >
+                  <span className="text-[#4a5a51] font-medium">{prog.duration.split('/')[0].trim()}</span>
+                  <span
+                    className="font-bold inline-flex items-center gap-1"
+                    style={{ color: visual.accent }}
+                  >
+                    <span>View Details</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         {filtered.length === 0 && (
