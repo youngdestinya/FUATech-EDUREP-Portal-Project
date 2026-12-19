@@ -704,10 +704,6 @@ export const Layout: React.FC = () => {
                 <span>FAQ</span>
               </Link>
             </nav>
-
-            <div className="hidden xl:flex items-center gap-3 text-xs font-medium text-[#47594e]">
-              <span>Est 2025 | A Federal University of Agriculture &amp; Technology</span>
-            </div>
           </div>
         </div>
 
