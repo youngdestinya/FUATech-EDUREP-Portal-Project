@@ -70,7 +70,7 @@ export const HomePage: React.FC = () => {
             {/* Left Editorial Narrative (6 Columns) */}
             <div className="lg:col-span-6 min-w-0 flex flex-col justify-between space-y-6">
               <div className="space-y-5">
-                <div className="inline-flex items-center px-3.5 py-1.5 bg-[#e8f5ee] border border-[#006B3C]/35 text-sm font-semibold text-[#004d2b]">
+                <div className="inline-flex items-center px-4 py-1.5 bg-[#C8962A] border border-[#a87c1e] font-editorial text-base font-semibold text-[#062516] shadow-xs">
                   Welcome to FUATech official website
                 </div>
 
