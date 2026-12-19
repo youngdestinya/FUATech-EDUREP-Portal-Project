@@ -138,7 +138,7 @@ export const HomePage: React.FC = () => {
 
               {/* Interactive Utility Switcher */}
               <div className="p-5 sm:p-6 flex flex-col space-y-3.5 shrink-0">
-                <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-black/25 text-[11px] font-semibold">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-black/25 text-[11px] font-semibold">
                   {(
                     [
                       ['admissions', 'Admissions'],

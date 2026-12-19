@@ -38,6 +38,7 @@ const MediaPage = lazy(() => import('./pages/MediaPage').then((m) => ({ default:
 const NewsDetailPage = lazy(() => import('./pages/NewsDetailPage').then((m) => ({ default: m.NewsDetailPage })));
 const TransparencyPage = lazy(() => import('./pages/TransparencyPage').then((m) => ({ default: m.TransparencyPage })));
 const SportsPage = lazy(() => import('./pages/SportsPage').then((m) => ({ default: m.SportsPage })));
+const CampusLifePage = lazy(() => import('./pages/CampusLifePage').then((m) => ({ default: m.CampusLifePage })));
 const FAQPage = lazy(() => import('./pages/FAQPage').then((m) => ({ default: m.FAQPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const CareerPage = lazy(() => import('./pages/CareerPage').then((m) => ({ default: m.CareerPage })));
@@ -151,6 +152,10 @@ const SiblingRedirectOrNotFound: React.FC = () => {
     '/transparency',
     '/sports',
     '/sport',
+    '/campus-life',
+    '/campus-map',
+    '/hostels',
+    '/student-life',
     '/faq',
     '/faqs',
     '/contact',
@@ -400,6 +405,10 @@ export function App() {
                   <Route path="policies/email-use" element={wrap(<EmailUsePolicyPage />)} />
                   <Route path="sports" element={wrap(<SportsPage />)} />
                   <Route path="sport" element={wrap(<SportsPage />)} />
+                  <Route path="campus-life" element={wrap(<CampusLifePage />)} />
+                  <Route path="campus-map" element={wrap(<CampusLifePage />)} />
+                  <Route path="hostels" element={wrap(<CampusLifePage />)} />
+                  <Route path="student-life" element={wrap(<CampusLifePage />)} />
                   <Route path="faq" element={wrap(<FAQPage />)} />
                   <Route path="faqs" element={wrap(<FAQPage />)} />
                   <Route path="contact" element={wrap(<ContactPage />)} />

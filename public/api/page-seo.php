@@ -30,7 +30,7 @@ if ($cleanPath !== '/') {
     $cleanPath = strtolower($cleanPath);
 }
 
-$ogImage = $baseUrl . '/og-fuatech-share.jpg';
+$ogImage = $baseUrl . '/og-fuatech-share.jpg?v=20261219';
 $canonical = $baseUrl . ($cleanPath === '/' ? '/' : $cleanPath);
 
 $routes = [
@@ -112,7 +112,35 @@ $routes = [
     ],
     '/e-library' => [
         'title' => 'FUATech E-Library & Digital Knowledge Commons',
-        'desc' => '24/7 access to AGORA, Research4Life, ScienceDirect, IEEE Xplore, JSTOR, and FUATech institutional repositories.',
+        'desc' => '24/7 access to AGORA, Research4Life, ScienceDirect, IEEE Xplore, JSTOR, OpenAlex, and FUATech 100L Study Guides.',
+    ],
+    '/e-library/courses' => [
+        'title' => 'E-Library Open Courseware Classroom | FUATech',
+        'desc' => 'Interactive FUATech E-Library classroom with chaptered video lectures, downloadable 100L PDF study guides, and digital study notebook.',
+    ],
+    '/e-library-lms' => [
+        'title' => 'E-Library Open Courseware Classroom | FUATech',
+        'desc' => 'Interactive FUATech E-Library classroom with chaptered video lectures, downloadable 100L PDF study guides, and digital study notebook.',
+    ],
+    '/campus-life' => [
+        'title' => 'Campus Life, Hostels & Obio Akpa Interactive Map | FUATech',
+        'desc' => 'Explore FUATech Obio Akpa campus zones, student hostels (Obong Attah Hall), smart-agri farms, CBT halls, 24/7 clinic, and transport directions.',
+    ],
+    '/campus-map' => [
+        'title' => 'Obio Akpa Interactive Campus Map | FUATech',
+        'desc' => 'Interactive campus orientation map for FUATech, Obio Akpa — Senate Complex, DICT CBT Halls, E-Library, Smart-Agri Farms, and Hostels.',
+    ],
+    '/hostels' => [
+        'title' => 'Student Hostels & Accommodation | FUATech Obio Akpa',
+        'desc' => 'Safe, solar-assisted, fiber-connected on-campus student halls of residence at FUATech, Obio Akpa.',
+    ],
+    '/cookie-policy' => [
+        'title' => 'Cookie Policy & Privacy Preferences | FUATech',
+        'desc' => 'NDPA 2023 & GAID 2025 transparent cookie register and interactive privacy preference controls for FUATech websites and portals.',
+    ],
+    '/cookies' => [
+        'title' => 'Cookie Policy & Privacy Preferences | FUATech',
+        'desc' => 'NDPA 2023 & GAID 2025 transparent cookie register and interactive privacy preference controls for FUATech websites and portals.',
     ],
     '/open-courseware' => [
         'title' => 'Open Courseware & Syllabi Repository | FUATech',

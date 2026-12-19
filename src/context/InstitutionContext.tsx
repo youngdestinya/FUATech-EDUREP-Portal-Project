@@ -60,6 +60,7 @@ interface InstitutionContextValue {
   // People Directory
   directoryPeople: DirectoryPerson[];
   addDirectoryPerson: (person: DirectoryPerson) => void;
+  updateDirectoryPerson: (id: string, patch: Partial<DirectoryPerson>) => void;
   deleteDirectoryPerson: (id: string) => void;
 
   // Transparency Disclosures
@@ -253,6 +254,8 @@ export const InstitutionProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const resetCalendar = () => setCalendarEvents(INITIAL_CALENDAR_EVENTS);
 
   const addDirectoryPerson = (person: DirectoryPerson) => setDirectoryPeople((prev) => [person, ...prev]);
+  const updateDirectoryPerson = (id: string, patch: Partial<DirectoryPerson>) =>
+    setDirectoryPeople((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch } : p)));
   const deleteDirectoryPerson = (id: string) => setDirectoryPeople((prev) => prev.filter((p) => p.id !== id));
 
   const addDisclosure = (item: TransparencyDisclosure) => setDisclosures((prev) => [item, ...prev]);
@@ -303,6 +306,7 @@ export const InstitutionProvider: React.FC<{ children: React.ReactNode }> = ({ c
         resetCalendar,
         directoryPeople,
         addDirectoryPerson,
+        updateDirectoryPerson,
         deleteDirectoryPerson,
         disclosures,
         addDisclosure,

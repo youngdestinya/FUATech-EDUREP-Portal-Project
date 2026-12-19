@@ -32,6 +32,7 @@ import {
 import { PageHero } from '../components/PageHero';
 import { SiteLink } from '../components/SiteLink';
 import { PasswordRecoveryModal } from '../components/PasswordRecoveryModal';
+import { PortalSystemStatusBar } from '../components/PortalSystemStatusBar';
 import {
   IS_PORTAL_APP,
   OFFICIAL_MAIN_DOMAIN,
@@ -453,6 +454,8 @@ export const PortalsPage: React.FC = () => {
           </div>
         }
       />
+
+      <PortalSystemStatusBar />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
         {/* =================================================================

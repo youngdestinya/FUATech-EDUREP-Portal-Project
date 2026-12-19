@@ -83,7 +83,7 @@ export const M365Page: React.FC = () => {
             </div>
 
             {/* Staff / UG / PG Switcher */}
-            <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#e8f5ee] border border-[#c5d9cd]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#e8f5ee] border border-[#c5d9cd]">
               {(
                 [
                   { id: 'staff', label: 'Staff', sub: '@fuatech.edu.ng' },

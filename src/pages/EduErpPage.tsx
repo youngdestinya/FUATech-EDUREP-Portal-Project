@@ -38,8 +38,15 @@ import {
 } from '../data/fuatechData';
 import { STAFF_ACCOUNTS, CDT_100L_COURSES } from '../data/rbacAndDemoData';
 import { PrintableDocumentModal, PrintableDocType } from '../components/PrintableDocuments';
+import { PortalSystemStatusBar } from '../components/PortalSystemStatusBar';
+import {
+  StudentNotificationBell,
+  AcademicAdvisorCard,
+  StudentAcademicPlannerPanel,
+  StudentDigitalIdCardPanel,
+} from '../components/EduErpStudentExtras';
 
-type StudentTab = 'overview' | 'courses' | 'fees' | 'lms' | 'exams' | 'graduation';
+type StudentTab = 'overview' | 'courses' | 'fees' | 'lms' | 'planner' | 'idcard' | 'exams' | 'graduation';
 
 export const EduErpPage: React.FC = () => {
   const navigate = useNavigate();
@@ -218,7 +225,8 @@ export const EduErpPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <StudentNotificationBell />
                 {(myRecord || demoApp.lmsOnboarded) && (
                   <button
                     onClick={() => navigate('/lms')}
@@ -240,12 +248,14 @@ export const EduErpPage: React.FC = () => {
             </div>
 
             {/* Student-Only Sub-Navigation */}
-            <div className="mt-5 pt-4 border-t border-white/15 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2 py-1">
               {[
                 { id: 'overview', label: 'My Status & Profile' },
                 { id: 'fees', label: 'My Fees & e-Receipts' },
                 { id: 'courses', label: 'Form 01 Course Reg' },
                 { id: 'lms', label: 'My LMS Courses' },
+                { id: 'planner', label: 'Timetable & CGPA' },
+                { id: 'idcard', label: 'Digital Student ID' },
                 ...(myRecord
                   ? [
                       { id: 'exams', label: 'Exam Docket & Results' },
@@ -256,8 +266,10 @@ export const EduErpPage: React.FC = () => {
                 <button
                   key={t.id}
                   onClick={() => setStudentTab(t.id as StudentTab)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${
-                    studentTab === t.id ? 'bg-[#006B3C] text-white ring-1 ring-[#e8b84b]' : 'bg-white/10 text-[#DCEAE3] hover:bg-white/20'
+                  className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
+                    studentTab === t.id
+                      ? 'bg-[#006B3C] text-white border-[#e8b84b] shadow-xs'
+                      : 'bg-white/10 text-[#DCEAE3] border-transparent hover:bg-white/20'
                   }`}
                 >
                   {t.label}
@@ -266,6 +278,8 @@ export const EduErpPage: React.FC = () => {
             </div>
           </div>
         </div>
+
+        <PortalSystemStatusBar />
 
         {/* Student Main Content */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 space-y-6">
@@ -446,6 +460,7 @@ export const EduErpPage: React.FC = () => {
 
           {/* REGULAR ENROLLED STUDENT OVERVIEW (or Matriculated Hero Dossier) */}
           {studentTab === 'overview' && myRecord && (
+            <div className="space-y-6">
             <div className="bg-white rounded-2xl border border-[#E2DAC7] p-6 shadow-sm space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EFECE3]">
                 <div>
@@ -485,6 +500,37 @@ export const EduErpPage: React.FC = () => {
                 </div>
               </div>
             </div>
+            <AcademicAdvisorCard facultyName={myRecord.facultyName} level={myRecord.level || '100 Level'} />
+            </div>
+          )}
+
+          {/* ACADEMIC ADVISOR CARD FOR HERO ONBOARDING STUDENT */}
+          {studentTab === 'overview' && !myRecord && (
+            <AcademicAdvisorCard
+              facultyName="Faculty of Computing and Digital Transformation"
+              level="100 Level"
+            />
+          )}
+
+          {/* STUDENT TAB: TIMETABLE & WHAT-IF CGPA SIMULATOR */}
+          {studentTab === 'planner' && (
+            <StudentAcademicPlannerPanel currentCgpa={gpaStats ? Number(gpaStats.gpa.toFixed(2)) : 4.35} />
+          )}
+
+          {/* STUDENT TAB: DIGITAL STUDENT ID CARD */}
+          {studentTab === 'idcard' && (
+            <StudentDigitalIdCardPanel
+              student={{
+                fullName: myRecord?.fullName || demoApp.fullName,
+                matricNo: myRecord?.matricNo || demoApp.appNo,
+                email: myRecord?.email || 'student@student.fuatech.edu.ng',
+                programme: myRecord?.programme || demoApp.programme,
+                facultyName: myRecord?.facultyName || 'Faculty of Computing & Digital Transformation',
+                level: myRecord?.level || '100 Level',
+                session: '2026/2027',
+                currentGpa: gpaStats?.gpa,
+              }}
+            />
           )}
 
           {/* STUDENT TAB: FEES & PAYMENTS */}

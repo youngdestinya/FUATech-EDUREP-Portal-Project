@@ -219,7 +219,7 @@ export const VerifyPage: React.FC<{ initialTab?: 'result' | 'studentship' | 'tra
 
           {/* 1-Click Demo Learner & Admission Letter Pills */}
           <div className="space-y-2 text-xs">
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="flex flex-wrap items-center gap-2 py-1">
               <span className="text-[#47594e] font-semibold shrink-0">Active Scholars ({students.length}):</span>
               {students.map((s) => (
                 <button
@@ -236,7 +236,7 @@ export const VerifyPage: React.FC<{ initialTab?: 'result' | 'studentship' | 'tra
                 </button>
               ))}
             </div>
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="flex flex-wrap items-center gap-2 py-1">
               <span className="text-[#47594e] font-semibold shrink-0">Admission Letters ({applicants.length}):</span>
               {applicants.map((a) => (
                 <button

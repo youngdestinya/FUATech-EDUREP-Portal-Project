@@ -38,6 +38,7 @@ import {
   Send,
   LogOut,
   Download,
+  Search,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -50,6 +51,7 @@ import {
 import { usePortal } from '../context/PortalContext';
 import { useInstitution } from '../context/InstitutionContext';
 import { FloatingCookieBadge } from './FloatingCookieBadge';
+import { GlobalSearchModal } from './GlobalSearchModal';
 
 interface NavDropdownItem {
   label: string;
@@ -81,8 +83,20 @@ export const Layout: React.FC = () => {
   const [mobileSubGroup, setMobileSubGroup] = useState<string | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterDone, setNewsletterDone] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<(Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }) | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const onBeforeInstall = (e: Event) => {
@@ -215,7 +229,8 @@ export const Layout: React.FC = () => {
       to: '/media',
       items: [
         { label: 'News, Press & Bulletins', desc: 'Official statements, gallery & circulars', to: '/media' },
-        { label: 'Sports & Campus Life', desc: 'VC’s Cup, NUGA & 10 disciplines', to: '/sports' },
+        { label: 'Campus Life & Obio Akpa Map', desc: 'Hostels, smart-agri farms, CBT halls & map', to: '/campus-life' },
+        { label: 'Sports & Athletics', desc: 'VC’s Cup, NUGA & 10 disciplines', to: '/sports' },
         { label: 'Student Complaints & SERVICOM', desc: 'Confidential & whistleblower desk', to: '/student-complaints' },
         { label: 'Microsoft 365 & Webmail', desc: '@fuatech.edu.ng & @student.fuatech.edu.ng', to: '/m365' },
         { label: 'Editorial CMS Studio', desc: 'Gated university publishing console', to: '/cms', locked: true },
@@ -270,10 +285,12 @@ export const Layout: React.FC = () => {
       <div className="no-print bg-[#00361e] text-emerald-100 text-sm border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-x-5">
-            <span className="inline-flex items-center gap-1.5 text-emerald-100/90">
-              <MapPin className="w-4 h-4 text-[#e8b84b] shrink-0" />
-              <span>Obio Akpa, Akwa Ibom State</span>
-            </span>
+            {!IS_PORTAL_APP && (
+              <span className="inline-flex items-center gap-1.5 text-emerald-100/90">
+                <MapPin className="w-4 h-4 text-[#e8b84b] shrink-0" />
+                <span>Obio Akpa, Akwa Ibom State</span>
+              </span>
+            )}
             <a
               href="mailto:contact@fuatech.edu.ng"
               className="hidden md:inline-flex items-center gap-1.5 text-emerald-100/85 hover:text-white transition-colors"
@@ -289,17 +306,19 @@ export const Layout: React.FC = () => {
                 <span>← Main Website ({OFFICIAL_MAIN_DOMAIN})</span>
               </Link>
             )}
-            <Link to="/transparency" className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <Scale className="w-3.5 h-3.5 text-[#e8b84b]" />
-              <span>Transparency &amp; FOI</span>
+            {!IS_PORTAL_APP && (
+              <Link to="/transparency" className="hidden sm:inline-flex items-center gap-1.5 hover:text-white transition-colors">
+                <Scale className="w-3.5 h-3.5 text-[#e8b84b]" />
+                <span>Transparency &amp; FOI</span>
+              </Link>
+            )}
+            <Link to="/e-library" className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <BookOpen className="w-3.5 h-3.5 text-[#e8b84b]" />
+              <span>E-Library</span>
             </Link>
-            <Link to="/academic-calendar" className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <Calendar className="w-3.5 h-3.5 text-[#e8b84b]" />
-              <span>Calendar</span>
-            </Link>
-            <Link to="/people" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <Users className="w-3.5 h-3.5 text-[#e8b84b]" />
-              <span>People</span>
+            <Link to="/open-courseware" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <FileText className="w-3.5 h-3.5 text-[#e8b84b]" />
+              <span>Open Course</span>
             </Link>
             <Link to="/lms" className="inline-flex items-center gap-1.5 text-[#e8b84b] hover:text-white font-semibold transition-colors">
               <Laptop className="w-3.5 h-3.5" />
@@ -370,6 +389,18 @@ export const Layout: React.FC = () => {
 
           {/* Desktop Direct Action Pills */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search FUATech website and portals"
+              className="inline-flex items-center gap-2 min-h-[40px] px-3 py-2 rounded-xl border border-[#c5d9cd] bg-[#f7fbf9] hover:bg-[#e8f5ee] text-[#004d2b] text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5 text-[#006B3C]" />
+              <span>Search</span>
+              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white border border-[#cddbd3] text-[#47594e]">
+                Ctrl K
+              </kbd>
+            </button>
             <Link
               to="/eportal"
               className={`inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl border text-[13px] font-semibold whitespace-nowrap transition-colors ${
@@ -401,16 +432,26 @@ export const Layout: React.FC = () => {
             </Link>
           </div>
 
-          {/* Mobile & Tablet Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            className="lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#004d2b] hover:bg-[#e8f5ee] transition-colors cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile & Tablet Search + Menu Toggle */}
+          <div className="lg:hidden flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search FUATech"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#004d2b] hover:bg-[#e8f5ee] transition-colors cursor-pointer"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-[#004d2b] hover:bg-[#e8f5ee] transition-colors cursor-pointer"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Row 2 (Solid Tinted Bar): Dedicated Desktop Main Navigation Row */}
@@ -1177,6 +1218,7 @@ export const Layout: React.FC = () => {
           </div>
         </div>
       </footer>
+      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 };

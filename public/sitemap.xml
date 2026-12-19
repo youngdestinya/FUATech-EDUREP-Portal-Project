@@ -42,4 +42,7 @@
   <url><loc>https://fuatech.edu.ng/crmeest</loc><priority>0.80</priority></url>
   <url><loc>https://fuatech.edu.ng/ttirc</loc><priority>0.80</priority></url>
   <url><loc>https://fuatech.edu.ng/aarc</loc><priority>0.80</priority></url>
+  <url><loc>https://fuatech.edu.ng/campus-life</loc><priority>0.85</priority></url>
+  <url><loc>https://fuatech.edu.ng/e-library/courses</loc><priority>0.85</priority></url>
+  <url><loc>https://fuatech.edu.ng/cookie-policy</loc><priority>0.65</priority></url>
 </urlset>

@@ -129,6 +129,10 @@ export interface DirectoryPerson {
   specialization: string;
   citations: number;
   portrait?: string;
+  linkedinUrl?: string;
+  xUrl?: string;
+  websiteUrl?: string;
+  orcidId?: string;
 }
 
 export interface NewsArticle {

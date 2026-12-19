@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { PageHero } from '../components/PageHero';
+import { AdmissionsEligibilityEstimator } from '../components/AdmissionsEligibilityEstimator';
 import { ACADEMIC_FACULTIES } from '../data/institutionalData';
 import { usePortal } from '../context/PortalContext';
 
@@ -110,6 +111,9 @@ export const AdmissionsPage: React.FC = () => {
             ))}
           </div>
         </section>
+
+        {/* Interactive UTME Eligibility & Fee Estimator */}
+        <AdmissionsEligibilityEstimator />
 
         {/* Check Admission Status Box */}
         <section className="p-6 sm:p-8 rounded-2xl bg-[#004d2b] text-white grid lg:grid-cols-12 gap-6 items-center">

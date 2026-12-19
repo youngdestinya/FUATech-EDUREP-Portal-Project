@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fuatech-pwa-v47';
+const CACHE_NAME = 'fuatech-pwa-v56';
 const PRECACHE_URLS = [
   '/',
   '/index.html',

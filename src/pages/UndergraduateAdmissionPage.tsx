@@ -185,7 +185,7 @@ export const UndergraduateAdmissionPage: React.FC = () => {
           </div>
 
           {/* 7-Step Horizontal Progress Stepper */}
-          <div className="mt-6 pt-4 border-t border-white/15 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="mt-6 pt-4 border-t border-white/15 flex flex-wrap gap-2 py-1">
             {stepsRail.map((s, idx) => {
               const active = idx === stepIndex;
               const done = idx < stepIndex;
@@ -567,7 +567,7 @@ export const UndergraduateAdmissionPage: React.FC = () => {
             </div>
 
             {/* Section Tabs */}
-            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div className="flex flex-wrap gap-2 py-1">
               {[
                 { id: 'bio', label: '1. Bio-Data & Programme' },
                 { id: 'jamb', label: `2. UTME (JAMB: ${utmeTotal})` },
