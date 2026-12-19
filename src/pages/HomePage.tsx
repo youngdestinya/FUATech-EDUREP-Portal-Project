@@ -70,7 +70,14 @@ export const HomePage: React.FC = () => {
             {/* Left Editorial Narrative (6 Columns) */}
             <div className="lg:col-span-6 min-w-0 flex flex-col justify-between space-y-6">
               <div className="space-y-5">
-                <div className="inline-flex items-center px-4 py-1.5 bg-[#C8962A] border border-[#a87c1e] font-editorial text-base font-semibold text-[#062516] shadow-xs">
+                <div
+                  className="inline-flex items-center px-4 py-1.5 backdrop-blur-md font-editorial text-base font-semibold text-[#004d2b] border"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(0, 107, 60, 0.16) 0%, rgba(255, 255, 255, 0.7) 58%, rgba(0, 107, 60, 0.11) 100%)',
+                    borderColor: 'rgba(0, 107, 60, 0.3)',
+                    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 4px 12px -8px rgba(0, 107, 60, 0.35)',
+                  }}
+                >
                   Welcome to FUATech official website
                 </div>
 
