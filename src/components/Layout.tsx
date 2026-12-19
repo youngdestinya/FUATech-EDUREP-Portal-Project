@@ -39,6 +39,8 @@ import {
   LogOut,
   Download,
   Search,
+  PhoneCall,
+  HelpCircle,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -677,6 +679,30 @@ export const Layout: React.FC = () => {
                   </div>
                 );
               })}
+
+              {/* Direct Main Nav Links after Media: Contact Us & FAQ */}
+              <Link
+                to="/contact"
+                className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl text-[14px] font-bold whitespace-nowrap transition-colors ${
+                  pathname === '/contact'
+                    ? 'text-[#004d2b] bg-[#e2f2e9]'
+                    : 'text-[#102419] hover:text-[#004d2b] hover:bg-[#006B3C]/[0.07]'
+                }`}
+              >
+                <PhoneCall className="w-4 h-4 text-[#006B3C] shrink-0" />
+                <span>Contact Us</span>
+              </Link>
+              <Link
+                to="/faq"
+                className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl text-[14px] font-bold whitespace-nowrap transition-colors ${
+                  pathname === '/faq' || pathname === '/faqs'
+                    ? 'text-[#004d2b] bg-[#e2f2e9]'
+                    : 'text-[#102419] hover:text-[#004d2b] hover:bg-[#006B3C]/[0.07]'
+                }`}
+              >
+                <HelpCircle className="w-4 h-4 text-[#006B3C] shrink-0" />
+                <span>FAQ</span>
+              </Link>
             </nav>
 
             <div className="hidden xl:flex items-center gap-3 text-xs font-medium text-[#47594e]">
@@ -840,6 +866,31 @@ export const Layout: React.FC = () => {
                   </div>
                 );
               })}
+
+              <div className="border-b border-[#d3e0d7]/70 pb-1">
+                <Link
+                  to="/contact"
+                  className="w-full min-h-[46px] flex items-center justify-between px-2 text-base font-semibold text-[#004d2b] hover:bg-[#e8f5ee] rounded-lg transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <PhoneCall className="w-4 h-4 text-[#006B3C]" />
+                    <span>Contact Us</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-[#47594e]" />
+                </Link>
+              </div>
+              <div className="border-b border-[#d3e0d7]/70 pb-1">
+                <Link
+                  to="/faq"
+                  className="w-full min-h-[46px] flex items-center justify-between px-2 text-base font-semibold text-[#004d2b] hover:bg-[#e8f5ee] rounded-lg transition-colors"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <HelpCircle className="w-4 h-4 text-[#006B3C]" />
+                    <span>FAQ</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-[#47594e]" />
+                </Link>
+              </div>
 
               <div className="pt-2">
                 <Link
